@@ -1,45 +1,44 @@
-# timelaps-photo-sorter
+# Photo Sorter by Date
 
-Script de Python que renombra automáticamente las fotos de una carpeta numerándolas en orden cronológico (`1.jpg`, `2.jpg`, `3.jpg`, ...) para poder importarlas directamente en cualquier software de timelapse.
+Tenia un montón de fotos de un timelapse todas mezcladas y con nombres al azar (IMG_4821.jpg, foto_final2.jpg, etc). Ningún software de timelapse las levantaba en orden porque leía el nombre, no la fecha real.
 
-## ¿Cómo funciona?
+Así que hice este script: lee la fecha en que fue tomada cada foto directamente desde los metadatos EXIF, las ordena cronológicamente y las renombra como 1.jpg, 2.jpg, 3.jpg... para que cualquier programa las importe en el orden correcto.
 
-1. Lee los metadatos EXIF de cada imagen para obtener **la fecha y hora exacta en que fue tomada**.
-2. Si una foto no tiene EXIF (capturas de pantalla, etc.), usa la fecha de última modificación del archivo como alternativa.
-3. Ordena todas las imágenes de más antigua a más reciente.
-4. Las renombra en dos pasos (primero a nombres temporales) para evitar colisiones accidentales.
+---
+
+## Lo que hace
+
+- Abre cada imagen y lee el tag EXIF `DateTimeOriginal` (la fecha real de captura)
+- Si la foto no tiene EXIF (por ejemplo capturas de pantalla o imágenes editadas), usa la fecha de modificación del archivo como plan B y te avisa con un ⚠
+- Ordena todo de más vieja a más nueva
+- Renombra en dos pasadas para evitar que se pisen los nombres durante el proceso (ej: que el archivo 2.jpg se llame igual que el original mientras se renombra)
 
 ## Requisitos
 
-- Python 3.7 o superior
-- [Pillow](https://python-pillow.org/) — para leer los datos EXIF:
+Python 3.7 o superior y Pillow para leer los EXIF:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Uso
+## Cómo usarlo
 
-1. Creá una carpeta llamada **`timelaps`** en tu Escritorio.
-2. Poné ahí dentro todas las fotos que querés ordenar.
-3. Ejecutá el script:
+1. Creá una carpeta llamada `timelaps` en tu Escritorio
+2. Tirale adentro todas las fotos que quieras ordenar
+3. Corré el script:
 
 ```bash
 python timelapsrename.py
 ```
 
-Las imágenes quedarán renombradas como `1.jpg`, `2.jpg`, `3.jpg`, etc. en orden cronológico.
+Listo. Las fotos van a quedar como `1.jpg`, `2.jpg`, `3.jpg`, etc.
 
-## Extensiones soportadas
+## Formatos que reconoce
 
-`.jpg` · `.jpeg` · `.png` · `.bmp` · `.tiff` · `.tif` · `.webp` · `.gif`
+jpg, jpeg, png, bmp, tiff, tif, webp, gif
 
-## Notas
+## Cosas a tener en cuenta
 
-- El script **no borra** ninguna imagen; solo las renombra.
-- Si una foto no tiene datos EXIF, se muestra una advertencia `⚠` y se usa la fecha del archivo.
-- En Windows, `st_ctime` es la fecha de **creación** del archivo (distinto a Linux donde es el último cambio de metadatos).
-
-## Licencia
-
-MIT
+- No borra nada, solo renombra
+- Si una foto no tiene EXIF te avisa pero igual la procesa usando la fecha del archivo
+- Fue hecho y probado en Windows, pero debería andar en Mac y Linux también
